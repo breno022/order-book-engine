@@ -1,0 +1,4 @@
+# Presets build into build/<preset>/, so tell clangd which compile_commands.json to use.
+# Run `cmake --preset debug` once so this file exists.
+CompileFlags:
+  CompilationDatabase: build/debug

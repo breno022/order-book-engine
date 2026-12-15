@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    name: ${{ matrix.preset }} / ${{ matrix.compiler.name }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false  # let every combination finish, so one failure doesn't hide another
+      matrix:
+        preset: [release, asan]
+        compiler:
+          - { name: gcc, cxx: g++ }
+          - { name: clang, cxx: clang++ }
+    env:
+      CXX: ${{ matrix.compiler.cxx }}
+      UBSAN_OPTIONS: print_stacktrace=1
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install Ninja
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+
+      # Newer Linux kernels randomize memory layout more than older ASan expects,
+      # which can make sanitized binaries crash at startup. Lowering the entropy avoids it.
+      - name: Make ASan compatible with the runner's kernel
+        if: matrix.preset == 'asan'
+        run: sudo sysctl vm.mmap_rnd_bits=28
+
+      - name: Configure, build and test
+        run: cmake --workflow --preset ${{ matrix.preset }}
