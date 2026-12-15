@@ -1,0 +1,14 @@
+# Build output
+build/
+a.out
+*.dSYM/
+
+# Tooling
+.cache/
+CMakeUserPresets.json
+
+# Local Claude Code project notes (not published)
+CLAUDE.md
+
+# macOS
+.DS_Store
