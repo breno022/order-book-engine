@@ -16,7 +16,7 @@ if(ORDERBOOK_SANITIZE)
   add_link_options(-fsanitize=address,undefined)
 endif()
 
-# ---- Warnings, for our own code only -----------------------------------------
+# ---- Warnings -----------------------------------------
 # An INTERFACE library carries no code, only usage requirements. Linking it
 # PRIVATE into a target adds these flags to that target alone, so third-party
 # code (GoogleTest) is not built with -Werror.
