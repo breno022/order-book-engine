@@ -18,4 +18,12 @@ enum class Side : std::uint8_t {
     Sell
 };
 
+enum class Result : std::uint8_t {
+    Ok,
+    InvalidPrice,
+    InvalidQuantity,
+    DuplicateOrderId,
+    UnknownOrder
+};
+
 } // namespace orderbook
